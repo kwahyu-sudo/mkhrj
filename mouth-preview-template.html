@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Diagram Makhraj — 17 Titik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F4EDE1; --surface:#FDF9F0; --ink:#2E2118; --muted:#7A6A5B; --accent:#A85B32; --olive:#5F6F42; --gold:#D99A26; --line:#E0D3BD; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; line-height:1.55; }
+  .pv-wrap { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-family:Fraunces,serif; font-size:26px; line-height:1.2; margin:6px 0 4px; }
+  .pv-sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .pv-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .pv-diagram svg { width:100%; height:auto; display:block; }
+  .hotspot { cursor:pointer; }
+  .hotspot.active .hs-dot { fill:var(--gold); stroke-width:2.5; }
+  .hotspot.active .hs-point { fill:var(--gold); }
+  .hotspot:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .pv-caption { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; min-height:64px; }
+  .pv-caption .pv-cap-num { display:inline-block; background:var(--accent); color:#fff; border-radius:999px; min-width:28px; height:28px; line-height:28px; text-align:center; font-weight:700; margin-right:8px; }
+  .pv-caption .pv-cap-name { font-weight:700; font-size:17px; }
+  .pv-caption .pv-cap-ar { font-family:"Amiri Quran",serif; font-size:20px; margin-left:8px; }
+  .pv-caption p { margin:6px 0 0; color:var(--muted); font-size:14px; }
+  h2 { font-family:Fraunces,serif; font-size:20px; margin:28px 0 10px; }
+  .pv-legend { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  .pv-legend th, .pv-legend td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .pv-legend th { background:#EFE6D2; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .pv-legend tr:last-child td { border-bottom:0; }
+  .pv-legend tbody tr { cursor:pointer; }
+  .pv-legend tbody tr:hover, .pv-legend tbody tr.active { background:#F7ECD4; }
+  .pv-n { font-weight:700; color:var(--accent); white-space:nowrap; }
+  .pv-ar { font-family:"Amiri Quran",serif; font-size:19px; white-space:nowrap; }
+  .pv-notes { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px; }
+  .pv-notes li { margin-bottom:8px; }
+  .pv-notes code { background:#EFE6D2; padding:1px 5px; border-radius:5px; font-size:12px; }
+  .pv-badge { display:inline-block; background:var(--olive); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; }
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <span class="pv-badge">PREVIEW — cek mata dulu</span>
+  <h1>Peta Makhraj — Penampang Mulut</h1>
+  <p class="pv-sub">17 titik makhraj pada penampang sagital kepala (menghadap kiri). Ketuk / klik titik bernomor, atau baris di daftar, untuk melihat namanya. Titik aktif berwarna <b style="color:var(--gold)">emas</b>.</p>
+
+  <div class="pv-card">
+    <div class="pv-diagram"><!--MOUTH_SVG--></div>
+    <div class="pv-caption" id="caption">
+      <span class="pv-cap-num">?</span><span class="pv-cap-name">Pilih salah satu titik (1–17)</span>
+      <p>Diagram ini dicek terhadap poster “Belajar Makhraj Huruf” (13 halaman). Lihat catatan di bawah untuk cara penentuan posisi dan hal yang masih ragu.</p>
+    </div>
+  </div>
+
+  <h2>Daftar 17 Makhraj</h2>
+  <table class="pv-legend" id="legend">
+    <thead><tr><th>No</th><th>Makhraj</th><th>Huruf</th><th>Titik artikulasi</th></tr></thead>
+    <tbody>
+      <tr data-n="1"><td class="pv-n">1</td><td>Al-Jauf</td><td class="pv-ar">ا و ي</td><td>Rongga mulut &amp; tenggorokan (udara bebas) — huruf mad</td></tr>
+      <tr data-n="2"><td class="pv-n">2</td><td>Tenggorokan Bawah</td><td class="pv-ar">ء ه</td><td>Tenggorokan bagian bawah, dekat pita suara</td></tr>
+      <tr data-n="3"><td class="pv-n">3</td><td>Tenggorokan Tengah</td><td class="pv-ar">ع ح</td><td>Tenggorokan bagian tengah</td></tr>
+      <tr data-n="4"><td class="pv-n">4</td><td>Tenggorokan Atas</td><td class="pv-ar">غ خ</td><td>Tenggorokan bagian atas, di bawah langit-langit lunak</td></tr>
+      <tr data-n="5"><td class="pv-n">5</td><td>Qaf</td><td class="pv-ar">ق</td><td>Pangkal lidah menempel langit-langit lunak</td></tr>
+      <tr data-n="6"><td class="pv-n">6</td><td>Kaf</td><td class="pv-ar">ك</td><td>Pangkal lidah menempel sambungan langit-langit keras–lunak</td></tr>
+      <tr data-n="7"><td class="pv-n">7</td><td>Tengah Lidah</td><td class="pv-ar">ج ش ي</td><td>Tengah lidah menempel langit-langit keras</td></tr>
+      <tr data-n="8"><td class="pv-n">8</td><td>Tepi Lidah</td><td class="pv-ar">ض</td><td>Tepi lidah menempel gigi geraham atas</td></tr>
+      <tr data-n="9"><td class="pv-n">9</td><td>Lam</td><td class="pv-ar">ل</td><td>Ujung lidah menempel gusi gigi seri atas</td></tr>
+      <tr data-n="10"><td class="pv-n">10</td><td>Nun</td><td class="pv-ar">ن</td><td>Ujung lidah menempel gusi gigi seri atas (sedikit di bawah Lam)</td></tr>
+      <tr data-n="11"><td class="pv-n">11</td><td>Ra</td><td class="pv-ar">ر</td><td>Ujung lidah menempel gusi, sedikit ke belakang dari Nun</td></tr>
+      <tr data-n="12"><td class="pv-n">12</td><td>Tha / Dal / Ta</td><td class="pv-ar">ط د ت</td><td>Ujung lidah menempel pangkal gigi seri atas</td></tr>
+      <tr data-n="13"><td class="pv-n">13</td><td>Shad / Sin / Zay</td><td class="pv-ar">ص س ز</td><td>Ujung lidah di gigi seri bawah</td></tr>
+      <tr data-n="14"><td class="pv-n">14</td><td>Zha / Dza / Tsa</td><td class="pv-ar">ظ ذ ث</td><td>Punggung ujung lidah menempel ujung gigi seri atas</td></tr>
+      <tr data-n="15"><td class="pv-n">15</td><td>Fa</td><td class="pv-ar">ف</td><td>Bibir bawah bagian dalam menempel ujung gigi seri atas</td></tr>
+      <tr data-n="16"><td class="pv-n">16</td><td>Ba / Mim / Wau</td><td class="pv-ar">ب م و</td><td>Kedua bibir bertemu</td></tr>
+      <tr data-n="17"><td class="pv-n">17</td><td>Al-Khaisyum</td><td class="pv-ar">ن م</td><td>Rongga hidung — tempat ghunnah (Nun &amp; Mim)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Catatan — cara posisi ditentukan &amp; yang masih ragu</h2>
+  <div class="pv-notes">
+    <ul>
+      <li><b>v2 — anatomi digambar ulang mengikuti bentuk referensi</b> (poster “Belajar Makhraj Huruf”, hal. 1 &amp; 12): profil hidung menonjol + bibir + dagu, lidah memanjang dengan ujung di gigi bawah, langit-langit keras melengkung + anak tekak menggantung, gigi seri &amp; geraham individual, rongga hidung besar di atas langit-langit, tenggorokan sebagai saluran vertikal. Palet tetap earth tone (bukan warna pink/biru poster) — yang dicontoh hanya bentuknya.</li>
+      <li><b>Sumber posisi:</b> diukur dari render poster (13 halaman) dan diukur ulang pada gambar v2 — semua titik hotspot disesuaikan dengan anatomi baru, bukan memakai koordinat v1. Hal. 1 = diagram sampul; hal. 2–4 = tiga tingkat tenggorokan (bawah–tengah–atas); hal. 5–11 = kontak lidah berurutan dari belakang ke depan sepanjang langit-langit (Qaf → Kaf → tengah lidah → Dhod → ujung lidah → gigi); hal. 12–13 = bibir &amp; gigi; panah ghunnah (Nun, Mim) menunjuk ke rongga hidung.</li>
+      <li><b>Lidah digambar istirahat</b> (ujung dekat gigi bawah). Titik 9–14 menandai tempat ujung lidah <i>pergi</i> (gusi/gigi), bukan posisi istirahatnya — konvensi yang sama dengan poster.</li>
+      <li><b>Ragu 1 — Dhod (8):</b> kontak tepi lidah dengan geraham atas adalah kontak samping; dalam tampak sagital 2D ini diproyeksikan ke badan lidah. Lingkarannya duduk di tepi atas lidah pada garis geraham, bukan tampak samping yang sebenarnya.</li>
+      <li><b>Ragu 2 — gugus depan (9–16):</b> delapan titik berkumpul di sekitar gigi seri &amp; bibir (~100×60 unit), jadi dipakai titik kecil + garis penunjuk ke lingkaran bernomor di strip kiri. Garis penunjuk kadang melintasi bibir.</li>
+      <li><b>Ragu 3 — Al-Jauf (1):</b> rongganya tipis (~20 unit), jadi titiknya di dalam rongga dan nomornya di strip atas dengan garis penunjuk panjang yang melintasi rongga hidung.</li>
+      <li><b>Sentuhan di HP:</b> lingkaran sentuh tak terlihat berjejari 22 unit (= 44 px bila SVG tampil selebar 1000 px). Di layar HP yang lebih sempit, target tampil mengecil — tahap halaman nanti harus memastikan ukuran tampil yang cukup (mis. lebar tampil minimum + geser, atau hit-test titik terdekat dengan radius 44 px layar).</li>
+    </ul>
+  </div>
+</div>
+<script>
+  const rows = {};
+  document.querySelectorAll('#legend tbody tr').forEach(tr => { rows[tr.dataset.n] = tr; });
+  const caption = document.getElementById('caption');
+  function activate(n) {
+    document.querySelectorAll('.hotspot').forEach(g => g.classList.toggle('active', g.dataset.n === n));
+    document.querySelectorAll('#legend tbody tr').forEach(tr => tr.classList.toggle('active', tr.dataset.n === n));
+    const tr = rows[n];
+    if (tr) {
+      const cells = tr.querySelectorAll('td');
+      caption.innerHTML = '<span class="pv-cap-num">' + n + '</span><span class="pv-cap-name">' + cells[1].textContent + '</span><span class="pv-cap-ar">' + cells[2].textContent + '</span><p>' + cells[3].textContent + '</p>';
+    }
+  }
+  document.querySelectorAll('.hotspot').forEach(g => {
+    g.addEventListener('click', () => activate(g.dataset.n));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(g.dataset.n); } });
+  });
+  document.querySelectorAll('#legend tbody tr').forEach(tr => tr.addEventListener('click', () => activate(tr.dataset.n)));
+</script>
+</body>
+</html>
