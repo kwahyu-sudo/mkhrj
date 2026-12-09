@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Inspeksi — Organ HRA Jalur B (Makhraj v4)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8e6e1; }
+  #app { width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; left: 12px; top: 12px; z-index: 10; font: 13px/1.5 system-ui, sans-serif; color: #333; background: rgba(255,255,255,.85); padding: 8px 12px; border-radius: 8px; }
+  #err { position: fixed; left: 12px; bottom: 12px; z-index: 10; max-width: 90%; font: 13px/1.5 monospace; color: #a00; background: rgba(255,255,255,.9); padding: 8px 12px; border-radius: 8px; display: none; white-space: pre-wrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/anatomy-3d-test/vendor/three.module.js", "three/addons/": "/anatomy-3d-test/vendor/" } }
+</script>
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="hud"><b>Inspeksi HRA — jalur B</b><span id="status">Memuat…</span></div>
+<div id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from '/anatomy-3d-test/vendor/OrbitControls.js';
+import { GLTFLoader } from '/anatomy-3d-test/vendor/GLTFLoader.js';
+
+const params = new URLSearchParams(location.search);
+const modelFile = params.get('model') || '';
+const statusEl = document.getElementById('status');
+const errEl = document.getElementById('err');
+window.__ready = false;
+window.__error = null;
+window.__stats = null;
+
+function fail(msg) {
+  window.__error = msg;
+  statusEl.textContent = 'GAGAL: ' + msg;
+  errEl.style.display = 'block';
+  errEl.textContent = msg;
+  console.error(msg);
+}
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('app'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe8e6e1);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.001, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.0));
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(1, 1.5, 1);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xfff2e0, 0.9);
+fill.position.set(-1, 0.5, -1);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.9);
+rim.position.set(-0.5, 1.0, -1.5);
+scene.add(rim);
+
+// Warna atlas generik per kata kunci nama node HRA (bukan warna asli HRA).
+// Tujuannya inspeksi visual: tiap kelompok struktur kebaca, bukan presentasi final.
+const RECOLOR = [
+  ['cartilage', 0xa9c2cb],   // kartilago: biru-abu
+  ['bronch', 0xc97f6e],      // bronkus: salmon tua
+  ['trachea', 0xcf6f62],     // trakea: mukosa salmon
+  ['larynx', 0xa9c2cb],
+  ['tongue', 0xc8695b],      // lidah: merah otot
+  ['palate', 0xdd8577],      // palatum: mukosa
+  ['mucosa', 0xdd8577],
+  ['gingiva', 0xdd8577],
+  ['tooth', 0xf4efe2],       // gigi: gading
+  ['teeth', 0xf4efe2],
+  ['gland', 0xd9b48f],       // kelenjar: tan
+  ['lung', 0xd98a8a],        // paru: pink
+  ['carina', 0xcf6f62],
+  ['epiglot', 0xa9c2cb],
+];
+function recolor(root) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const name = (o.name || '').toLowerCase();
+    let color = 0xd8d2c8; // default: abu hangat netral
+    for (const [k, c] of RECOLOR) { if (name.includes(k)) { color = c; break; } }
+    o.material = o.material.clone();
+    o.material.map = null;
+    o.material.vertexColors = false;
+    o.material.color.setHex(color);
+    o.material.roughness = 0.8;
+    o.material.metalness = 0;
+  });
+}
+
+let bbox = null, center = new THREE.Vector3(), size = new THREE.Vector3(), fitDist = 1;
+function frameCamera(dir, dist, target) {
+  camera.position.copy(target).addScaledVector(dir.clone().normalize(), dist);
+  controls.target.copy(target);
+  camera.lookAt(target);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+// Sudut baku untuk figure sagital: sumbu Y = vertikal (atlas HRA, meter).
+// 'side' = kamera di sumbu +X (tampak samping = bidang sagital).
+// 'front' = kamera di sumbu +Z. 'persp' = diagonal 3/4.
+window.__setView = function (name) {
+  if (!bbox) return false;
+  const up = new THREE.Vector3(0, 1, 0);
+  const focusTarget = center.clone().addScaledVector(up, -size.y * 0.03);
+  if (name === 'side') {
+    frameCamera(new THREE.Vector3(1, 0.12, 0), fitDist, focusTarget);
+  } else if (name === 'front') {
+    frameCamera(new THREE.Vector3(0, 0.12, 1), fitDist, focusTarget);
+  } else if (name === 'persp') {
+    frameCamera(new THREE.Vector3(0.75, 0.45, 0.85), fitDist * 1.05, focusTarget);
+  } else {
+    return false;
+  }
+  return true;
+};
+
+new GLTFLoader().load(
+  '/anatomy-3d-b/models/' + modelFile,
+  (gltf) => {
+    scene.add(gltf.scene);
+    bbox = new THREE.Box3().setFromObject(gltf.scene);
+    bbox.getCenter(center);
+    bbox.getSize(size);
+    const maxDim = Math.max(size.x, size.y, size.z);
+    fitDist = (maxDim * 0.5) / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.15;
+    recolor(gltf.scene);
+    let triangles = 0, meshes = 0, nodes = 0;
+    const names = [];
+    gltf.scene.traverse((o) => {
+      nodes++;
+      if (o.isMesh) {
+        meshes++;
+        const g = o.geometry;
+        triangles += (g.index ? g.index.count : g.attributes.position.count) / 3;
+        if (o.name) names.push(o.name);
+      }
+    });
+    window.__stats = {
+      file: modelFile,
+      triangles: Math.round(triangles),
+      meshes, nodes,
+      bboxSize: [size.x, size.y, size.z].map(v => +v.toFixed(4)),
+      bboxCenter: [center.x, center.y, center.z].map(v => +v.toFixed(4)),
+      nodeNames: names.slice(0, 100),
+    };
+    statusEl.textContent = `Model dimuat: ${meshes} mesh, ${Math.round(triangles).toLocaleString('id-ID')} segitiga`;
+    window.__setView('side');
+    window.__ready = true;
+  },
+  undefined,
+  (err) => fail('Gagal memuat ' + modelFile + ' — ' + (err && err.message ? err.message : err))
+);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function loop() {
+  requestAnimationFrame(loop);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

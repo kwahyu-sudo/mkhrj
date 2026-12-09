@@ -1,0 +1,135 @@
+{
+  "checks": {
+    "desktop: no console/page errors": {
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    "desktop: no failed requests": {
+      "ok": false,
+      "detail": "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    },
+    "desktop: satu h1": {
+      "ok": true,
+      "detail": "1"
+    },
+    "desktop: anatomy svg ter-inject": {
+      "ok": true,
+      "detail": ""
+    },
+    "desktop: 6 bagian klik": {
+      "ok": true,
+      "detail": "paru-paru,tenggorokan,lidah,rongga-mulut,hidung,bibir"
+    },
+    "desktop: section anatomi sebelum <details> intro": {
+      "ok": true,
+      "detail": ""
+    },
+    "desktop: panel default berisi petunjuk": {
+      "ok": true,
+      "detail": ""
+    },
+    "desktop: label 6 nama di diagram": {
+      "ok": true,
+      "detail": ""
+    },
+    "klik paru-paru: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Paru-paruUdara naik dari paru-paru melalui trakea dan tenggorokan, lalu keluar sebagai huruf lewat mulut atau "
+    },
+    "klik hidung: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Al-Khaisyum الْخَيْشُوْمُHidungDari makhraj ini keluar segala bunyi ghunnah (dengung/sengau). Ghunnah ada pada"
+    },
+    "klik rongga-mulut: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Al-Jauf الْجَوْفُRongga Mulut dan TenggorokanAl-Jauf merupakan tempat keluarnya huruf-huruf mad dari rongga mu"
+    },
+    "klik tenggorokan: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Al-Halq الْحَلْقُTenggorokanHuruf:ء Hamzahه Haع 'Ainح Haغ Ghainخ KhaLihat kelompok →"
+    },
+    "klik bibir: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Asy-Syafatan الشَّفَتَانِBibirHuruf:ف Faب Baم Mimو WauLihat kelompok →"
+    },
+    "klik lidah: aktif + panel berisi kelompok/huruf": {
+      "ok": true,
+      "detail": "Al-Lisan اللِّسَانُLidahHuruf:ق Qafك Kafج Jimش Syinي Yaaض Dhodل Lamن Nunر Ra'ط Thaد Dalت Taص Shadس Sinز Zayظ Z"
+    },
+    "klik ulang: toggle off kembali ke default": {
+      "ok": true,
+      "detail": ""
+    },
+    "keyboard Enter memilih hidung": {
+      "ok": true,
+      "detail": ""
+    },
+    "toggle EN: label Lidah -> Tongue": {
+      "ok": true,
+      "detail": "Tongue"
+    },
+    "toggle EN: panel ikut bahasa": {
+      "ok": true,
+      "detail": ""
+    },
+    "toggle ID kembali": {
+      "ok": true,
+      "detail": ""
+    },
+    "kontras label nama ink/surface >= 7:1": {
+      "ok": true,
+      "detail": "14.84:1"
+    },
+    "kontras sublabel muted/surface >= 4.5:1": {
+      "ok": true,
+      "detail": "4.95:1"
+    },
+    "mobile: anatomy svg ter-inject": {
+      "ok": true,
+      "detail": ""
+    },
+    "mobile: klik tenggorokan -> panel Al-Halq": {
+      "ok": true,
+      "detail": ""
+    },
+    "squint blur dibuat": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "parts": {
+    "paru-paru": {
+      "panel_head": "Paru-paruUdara naik dari paru-paru melalui trakea dan tenggorokan, lalu keluar sebagai huruf lewat mulut atau hidung.",
+      "active": true,
+      "dimmed_others": 5
+    },
+    "hidung": {
+      "panel_head": "Al-Khaisyum الْخَيْشُوْمُHidungDari makhraj ini keluar segala bunyi ghunnah (dengung/sengau). Ghunnah ada pada huruf nun (ن) dan mim (م) dalam setiap keadaannya",
+      "active": true,
+      "dimmed_others": 5
+    },
+    "rongga-mulut": {
+      "panel_head": "Al-Jauf الْجَوْفُRongga Mulut dan TenggorokanAl-Jauf merupakan tempat keluarnya huruf-huruf mad dari rongga mulut dan rongga tenggorokan.Huruf:ا Alif madو Wau s",
+      "active": true,
+      "dimmed_others": 5
+    },
+    "tenggorokan": {
+      "panel_head": "Al-Halq الْحَلْقُTenggorokanHuruf:ء Hamzahه Haع 'Ainح Haغ Ghainخ KhaLihat kelompok →",
+      "active": true,
+      "dimmed_others": 5
+    },
+    "bibir": {
+      "panel_head": "Asy-Syafatan الشَّفَتَانِBibirHuruf:ف Faب Baم Mimو WauLihat kelompok →",
+      "active": true,
+      "dimmed_others": 5
+    },
+    "lidah": {
+      "panel_head": "Al-Lisan اللِّسَانُLidahHuruf:ق Qafك Kafج Jimش Syinي Yaaض Dhodل Lamن Nunر Ra'ط Thaد Dalت Taص Shadس Sinز Zayظ Zhaذ Dzaث TsaLihat kelompok →",
+      "active": true,
+      "dimmed_others": 5
+    }
+  }
+}

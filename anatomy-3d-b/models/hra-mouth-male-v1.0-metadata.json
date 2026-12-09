@@ -1,0 +1,151 @@
+{
+ "$schema": "https://cdn.humanatlas.io/digital-objects/schema/ref-organ-metadata/latest/assets/schema.json",
+ "@context": "https://cdn.humanatlas.io/digital-objects/schema/ref-organ-metadata/latest/assets/schema.context.jsonld",
+ "@type": "Container",
+ "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0",
+ "title": "mouth-male (v1.0) graph data",
+ "description": "The graph representation of the 3D Reference Organ for Mouth, Male dataset.",
+ "version": "v1.0",
+ "creators": [
+  {
+   "id": "https://github.com/hubmapconsortium/hra-do-processor",
+   "label": "HRA Digital Object Processor",
+   "conforms_to": "SoftwareApplication",
+   "name": "HRA Digital Object Processor",
+   "version": "0.10.0",
+   "target_product": {
+    "code_repository": "https://github.com/hubmapconsortium/hra-do-processor",
+    "see_also": "https://github.com/hubmapconsortium/hra-do-processor/commit/cd8d578a4c9da7c0539008bc2742971b4a545121"
+   },
+   "type_of": [
+    "schema:SoftwareApplication"
+   ]
+  }
+ ],
+ "creation_date": "2026-06-08",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "distributions": [
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#json",
+   "label": "Graph data distribution mouth-male (v1.0) in JSON format",
+   "title": "Graph data distribution mouth-male (v1.0) in JSON format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.json",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#json",
+   "mediaType": "application/json"
+  },
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#turtle",
+   "label": "Graph data distribution mouth-male (v1.0) in Turtle format",
+   "title": "Graph data distribution mouth-male (v1.0) in Turtle format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.ttl",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#turtle",
+   "mediaType": "text/turtle"
+  },
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#jsonld",
+   "label": "Graph data distribution mouth-male (v1.0) in JSON-LD format",
+   "title": "Graph data distribution mouth-male (v1.0) in JSON-LD format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.jsonld",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#jsonld",
+   "mediaType": "application/ld+json"
+  },
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#rdfxml",
+   "label": "Graph data distribution mouth-male (v1.0) in RDF/XML format",
+   "title": "Graph data distribution mouth-male (v1.0) in RDF/XML format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.xml",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#rdfxml",
+   "mediaType": "application/rdf+xml"
+  },
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#ntriples",
+   "label": "Graph data distribution mouth-male (v1.0) in N-Triples format",
+   "title": "Graph data distribution mouth-male (v1.0) in N-Triples format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.nt",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#ntriples",
+   "mediaType": "application/n-triples"
+  },
+  {
+   "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#nquads",
+   "label": "Graph data distribution mouth-male (v1.0) in N-Quads format",
+   "title": "Graph data distribution mouth-male (v1.0) in N-Quads format",
+   "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/graph.nq",
+   "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#nquads",
+   "mediaType": "application/n-quads"
+  }
+ ],
+ "label": "mouth-male (v1.0) graph data",
+ "name": "mouth-male",
+ "type": "ref-organ",
+ "publisher": "HuBMAP",
+ "see_also": "https://purl.humanatlas.io/ref-organ/mouth-male/v1.0",
+ "was_derived_from": {
+  "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#raw-data",
+  "label": "3D Reference Organ for Mouth, Male",
+  "title": "3D Reference Organ for Mouth, Male",
+  "description": "This reference organ, Mouth-male (https://humanatlas.io/3d-reference-library) was created using data from the Visible\nHuman Male dataset, provided by the National Library of Medicine (Spitzer et al., 1996; Ackerman, 1998). The 3D model\nfeatures anatomically segmented oral structures including the gingiva, lingual mucosa, palate, vestibular tissues,\nteeth, and salivary structures. The segmentation and anatomical validation were informed by standard dental and\nmedical references, including *Ten Cate\u2019s Oral Histology*, *Netter\u2019s Head and Neck Anatomy for Dentistry*, *Carranza\u2019s\nClinical Periodontology*, and *A Colour Atlas and Textbook of Oral Anatomy, Histology and Embryology* by Berkovitz et\nal., enabling consistency across sex-specific models and integration with molecular datasets.\n\n**Bibliography:**\n\n* Spitzer, Victor M., and David G. Whitlock. 2002. \u201cThe Visible Human Dataset: The Anatomical Platform for Human Simulation.\u201d *The Anatomical Record* 253 (2): 49\u201357. https://doi.org/10.1002/(SICI)1097-0185(199804)253:2<49::AID-AR8>3.0.CO;2-9.\n* Ackerman, Michael J. 1998. \u201cThe Visible Human Project.\u201d *Proceedings of the IEEE* 86 (3): 504\u201311. https://doi.org/10.1109/5.662875.\n* Nanci, A. Ten Cate's Oral Histology: Development, Structure, and Function. *Elsevier*.\n* Norton, N.S. Netter\u2019s Head and Neck Anatomy for Dentistry, 3rd Edition. *Elsevier*.\n* Berkovitz BKB, Holland GR, Moxham BJ. 1992. *A Colour Atlas and Textbook of Oral Anatomy, Histology and Embryology*, 2nd ed. London: Wolfe Publishing Ltd.\n* Newman, M.G., Takei, H., Klokkevold, P.R., Carranza, F.A. *Carranza\u2019s Clinical Periodontology*, 13th ed. Elsevier.",
+  "creators": [
+   {
+    "id": "https://orcid.org/0000-0002-3333-5646",
+    "label": "Heidi Schlehlein",
+    "conforms_to": "Person",
+    "fullName": "Heidi Schlehlein",
+    "firstName": "Heidi",
+    "lastName": "Schlehlein",
+    "orcid": "0000-0002-3333-5646",
+    "type_of": [
+     "schema:Person"
+    ]
+   }
+  ],
+  "creation_date": "2025-06-15",
+  "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))",
+  "publisher": "HuBMAP",
+  "references": [
+   "https://doi.org/10.1002/(SICI)1097-0185(199804)253:2<49::AID-AR8>3.0.CO;2-9",
+   "https://doi.org/10.1109/5.662875"
+  ],
+  "citation": "Schlehlein, Heidi. 2024. \"3D Reference Organ for mouth, Female v1.0.\" https://doi.org/10.48539/HBM568.RFGM.978. Accessed on June 15, 2025.",
+  "citationOverall": "Schlehlein, Heidi, Bruce W. Herr II, Ellen Quardokus, Andreas Bueckle, and Katy B\u00f6rner. 2024. \"HuBMAP CCF 3D Reference Object Library.\" https://humanatlas.io/3d-reference-library. Accessed on June 15, 2025.",
+  "funders": [
+   {
+    "funder": "National Institutes of Health",
+    "awardNumber": "OT2OD033756"
+   }
+  ],
+  "doi": "https://doi.org/10.48539/HBM568.RFGM.978",
+  "hubmapId": "HBM568.RFGM.978",
+  "project_leads": [
+   {
+    "id": "https://orcid.org/0000-0002-3321-6137",
+    "label": "Katy B\u00f6rner",
+    "conforms_to": "Person",
+    "fullName": "Katy B\u00f6rner",
+    "firstName": "Katy",
+    "lastName": "B\u00f6rner",
+    "orcid": "0000-0002-3321-6137",
+    "type_of": [
+     "schema:Person"
+    ]
+   }
+  ],
+  "distributions": [
+   {
+    "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#3d-vh-m-mouth.glb",
+    "label": "Raw data distribution '3d-vh-m-mouth.glb' file",
+    "title": "Raw data distribution '3d-vh-m-mouth.glb' file",
+    "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/assets/3d-vh-m-mouth.glb",
+    "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#3d-vh-m-mouth.glb",
+    "mediaType": "model/gltf-binary"
+   },
+   {
+    "id": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#crosswalk.csv",
+    "label": "Raw data distribution 'crosswalk.csv' file",
+    "title": "Raw data distribution 'crosswalk.csv' file",
+    "downloadUrl": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-male/v1.0/assets/crosswalk.csv",
+    "accessUrl": "https://lod.humanatlas.io/ref-organ/mouth-male/v1.0#crosswalk.csv",
+    "mediaType": "text/csv"
+   }
+  ]
+ }
+}
