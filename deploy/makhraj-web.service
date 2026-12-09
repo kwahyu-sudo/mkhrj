@@ -1,0 +1,24 @@
+[Unit]
+Description=Web Interaktif Makhraj & Sifat v3 static file server (makhraj.akalimitasi.my.id)
+Documentation=https://makhraj.akalimitasi.my.id
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+WorkingDirectory=/opt/makhraj-web
+ExecStart=/usr/bin/python3 -m http.server 8418 --bind 127.0.0.1 --directory /opt/makhraj-web
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=makhraj-web
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/opt/makhraj-web
+
+[Install]
+WantedBy=multi-user.target
